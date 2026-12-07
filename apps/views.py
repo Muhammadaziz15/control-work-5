@@ -39,7 +39,7 @@ class BookViewSet(viewsets.ModelViewSet):
             openapi.Parameter(
                 'author',
                 openapi.IN_QUERY,
-                description='Фильтр по ID автора.',
+                description='Фильтр по id автора.',
                 type=openapi.TYPE_INTEGER,
             ),
         ],
@@ -52,6 +52,6 @@ class BookViewSet(viewsets.ModelViewSet):
         author_id = self.request.query_params.get('author')
         if author_id is not None:
             if not author_id.isdigit():
-                raise ValidationError({'author': 'Укажите числовой ID автора.'})
+                raise ValidationError({'author': 'Укажите числовой id автора.'})
             queryset = queryset.filter(author_id=author_id)
         return queryset
